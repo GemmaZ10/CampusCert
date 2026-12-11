@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCert - Verifikasi Sertifikat Kampus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>◆</span> CampusCert
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#issue">Terbitkan Sertifikat</a>
+            <a href="#verify">Verifikasi</a>
+        </div>
+
+        <button id="connectWallet" class="wallet-btn">
+            Hubungkan Wallet
+        </button>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <span class="tag">CAMPUS DIGITAL CERTIFICATE SYSTEM</span>
+
+                <h1>
+                    Sertifikat Kegiatan Kampus yang
+                    <span>Terverifikasi.</span>
+                </h1>
+
+                <p>
+                    Platform penerbitan dan verifikasi sertifikat kegiatan
+                    mahasiswa berbasis Blockchain Ethereum. Transparan,
+                    aman, dan mudah diverifikasi.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#issue" class="primary-btn">
+                        Terbitkan Sertifikat
+                    </a>
+
+                    <a href="#verify" class="secondary-btn">
+                        Verifikasi Sertifikat
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h2 id="totalCertificates">0</h2>
+                <p>Total Sertifikat Kampus</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>Sepolia</h2>
+                <p>Jaringan Blockchain</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>IPFS</h2>
+                <p>Decentralized Storage</p>
+            </div>
+        </section>
+
+        <section id="issue" class="content-section">
+            <div class="section-heading">
+                <span class="tag">ADMIN KAMPUS</span>
+                <h2>Terbitkan Sertifikat</h2>
+                <p>
+                    Masukkan informasi mahasiswa dan kegiatan kampus
+                    untuk menerbitkan sertifikat.
+                </p>
+            </div>
+
+            <div class="form-card">
+                <form id="certificateForm">
+
+                    <label>Nama Mahasiswa</label>
+                    <input type="text" id="recipientName" placeholder="Masukkan nama mahasiswa" required>
+
+                    <label>Nomor Induk Mahasiswa (NIM)</label>
+                    <input type="text" id="studentNIM" placeholder="Masukkan NIM mahasiswa" required>
+
+                    <label>Program Studi</label>
+                    <input type="text" id="studyProgram" placeholder="Contoh: Sistem Informasi" required>
+
+                    <label>Fakultas</label>
+                    <input type="text" id="faculty" placeholder="Masukkan nama fakultas" required>
+
+                    <label>Nama Kegiatan Kampus</label>
+                    <input type="text" id="courseName" placeholder="Contoh: Seminar Nasional Teknologi" required>
+
+                    <label>Tanggal Penerbitan</label>
+                    <input type="date" id="issueDate" required>
+
+                    <label>File Sertifikat (PDF)</label>
+                    <input type="file" id="certificateFile" accept=".pdf,application/pdf" required>
+
+                    <button type="submit" class="primary-btn">
+                        Terbitkan Sertifikat
+                    </button>
+
+                </form>
+
+                <p id="issueStatus" class="status"></p>
+            </div>
+        </section>
+
+        <section id="verify" class="content-section verify-section">
+            <div class="section-heading">
+                <span class="tag">VERIFIKASI PUBLIK</span>
+                <h2>Verifikasi Sertifikat Kampus</h2>
+                <p>
+                    Periksa keaslian sertifikat kegiatan mahasiswa
+                    melalui jaringan blockchain.
+                </p>
+            </div>
+
+            <div class="form-card">
+                <label>ID Sertifikat</label>
+
+                <input type="number" id="verifyId" placeholder="Masukkan ID sertifikat" min="1">
+
+                <button id="verifyButton" class="primary-btn">
+                    Periksa Sertifikat
+                </button>
+
+                <div id="verifyResult" class="status"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            © 2026 CampusCert.
+            Sistem Verifikasi Sertifikat Kegiatan Kampus Berbasis Blockchain.
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
